@@ -1,35 +1,51 @@
 .section {
   background-color: #ffffff;
-  padding: 35px 30px;
-  border-radius: 24px;
-  box-shadow: 0 4px 20px rgb(0 0 0 / 2%);
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: 0 14px 42px rgb(30 30 26 / 7%);
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 34px;
   border: 1px solid #e5e5e0;
 }
 
-.section h2 {
-  font-size: 14pt;
-  font-weight: 600;
-  margin-bottom: 15px;
+.heading {
+  margin-bottom: 16px;
+}
+
+.heading span {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: #ff5500;
+  font-size: 8.5pt;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.heading h2 {
+  font-size: 17pt;
+  font-weight: 800;
+  margin: 0;
   color: #1e1e1a;
-  letter-spacing: -0.3px;
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 
 .searchContainer {
   position: relative;
-  max-width: 700px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
 .input {
   width: 100%;
-  padding: 18px 28px;
+  min-height: 58px;
+  padding: 17px 56px 17px 22px;
   font-size: 12pt;
-  background-color: #f5f5f3;
+  background-color: #fbfbf8;
   border: 2px solid #e5e5e0;
   color: #1e1e1a;
-  border-radius: 50px;
+  border-radius: 10px;
   outline: none;
   transition:
     border-color 0.3s ease,
@@ -40,11 +56,34 @@
 .input:focus {
   border-color: #ff5500;
   background-color: #ffffff;
-  box-shadow: 0 0 0 4px rgb(255 85 0 / 10%);
+  box-shadow: 0 0 0 4px rgb(255 85 0 / 12%);
 }
 
 .input::placeholder {
   color: #a1a19a;
+}
+
+.clearButton {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  color: #5f5f58;
+  background-color: #eeeeea;
+  border-radius: 8px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.clearButton:hover,
+.clearButton:focus-visible {
+  color: #ffffff;
+  background-color: #1e1e1a;
+  outline: none;
 }
 
 .suggestions {
@@ -60,21 +99,35 @@
   list-style: none;
   background-color: #ffffff;
   border: 1px solid #e5e5e0;
-  border-radius: 18px;
+  border-radius: 10px;
   box-shadow: 0 18px 45px rgb(0 0 0 / 12%);
   text-align: left;
 }
 
 .suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 12px 16px;
   color: #1e1e1a;
-  border-radius: 12px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 11pt;
   line-height: 1.35;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
+}
+
+.suggestionIcon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  color: #ff5500;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
 }
 
 .suggestion + .suggestion {
@@ -86,14 +139,69 @@
   background-color: #ff5500;
 }
 
+.activeSuggestion .suggestionIcon {
+  color: #ffffff;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 760px;
+  margin: 14px auto 0;
+}
+
+.exampleButton {
+  padding: 8px 12px;
+  color: #4e4e47;
+  background-color: #f5f5f3;
+  border: 1px solid #e5e5e0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 9.5pt;
+  font-weight: 650;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.exampleButton:hover,
+.exampleButton:focus-visible {
+  color: #ff5500;
+  background-color: #fff7f1;
+  border-color: rgb(255 85 0 / 35%);
+  outline: none;
+}
+
 @media (max-width: 640px) {
+  .section {
+    padding: 22px 16px;
+    border-radius: 10px;
+  }
+
+  .heading h2 {
+    font-size: 15pt;
+  }
+
+  .input {
+    min-height: 54px;
+    padding-left: 16px;
+    font-size: 10.5pt;
+  }
+
   .suggestions {
     max-height: 240px;
-    border-radius: 16px;
+    border-radius: 10px;
   }
 
   .suggestion {
     padding: 11px 14px;
     font-size: 10.5pt;
+  }
+
+  .exampleButton {
+    flex: 1 1 calc(50% - 8px);
   }
 }

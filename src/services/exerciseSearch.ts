@@ -1,6 +1,14 @@
 import type { Exercise } from "../types/exercise";
 
 const defaultSuggestionLimit = 6;
+const titlePrefixes = [
+  "Variações e Ajustes de Movimento:",
+  "Variações e Ajustes de Extensão:",
+  "Variações de Empurrar Vertical:",
+  "Variações e Ajustes Dinâmicos:",
+  "Variações de Estabilização Lateral:",
+  "Variações e Ajustes de Flexão de Tronco:"
+];
 
 export function normalizeSearchTerm(value: string): string {
   return value
@@ -12,7 +20,14 @@ export function normalizeSearchTerm(value: string): string {
 }
 
 function getExerciseSearchValues(exercise: Exercise): string[] {
-  return [exercise.title, ...exercise.searchTerms];
+  return [exercise.title, getExerciseDisplayName(exercise), ...exercise.searchTerms];
+}
+
+export function getExerciseDisplayName(exercise: Exercise): string {
+  return titlePrefixes.reduce(
+    (title, prefix) => title.replace(prefix, "").trim(),
+    exercise.title
+  );
 }
 
 export function findExerciseBySearchTerm(

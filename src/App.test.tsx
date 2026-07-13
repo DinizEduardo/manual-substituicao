@@ -42,7 +42,7 @@ describe("App", () => {
     );
 
     expect(screen.getByLabelText("Buscar exercício")).toHaveValue(
-      "Variações e Ajustes de Movimento: Leg Press 45°"
+      "Leg Press 45°"
     );
     expect(
       screen.getByRole("heading", {
@@ -62,7 +62,40 @@ describe("App", () => {
       key: "Enter"
     });
 
-    expect(searchInput).toHaveValue("Variações e Ajustes de Extensão: Tríceps");
+    expect(searchInput).toHaveValue("Tríceps");
+  });
+
+  it("exibe sugestoes sem o prefixo do titulo", () => {
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText("Buscar exercício"), {
+      target: { value: "leg" }
+    });
+
+    expect(
+      screen.getByRole("option", {
+        name: "Leg Press 45°"
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("option", {
+        name: "Variações e Ajustes de Movimento: Leg Press 45°"
+      })
+    ).not.toBeInTheDocument();
+  });
+
+  it("remove prefixos tambem nas sugestoes de core", () => {
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText("Buscar exercício"), {
+      target: { value: "prancha lateral" }
+    });
+
+    expect(
+      screen.getByRole("option", {
+        name: "Prancha Lateral"
+      })
+    ).toBeInTheDocument();
   });
 
   it("exibe fallback quando uma imagem nao carrega", () => {

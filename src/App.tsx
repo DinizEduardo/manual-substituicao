@@ -8,7 +8,8 @@ import { SalesBanner } from "./components/SalesBanner/SalesBanner";
 import { exercises } from "./data/exercises";
 import {
   findExerciseBySearchTerm,
-  findExerciseSuggestions
+  findExerciseSuggestions,
+  getExerciseDisplayName
 } from "./services/exerciseSearch";
 import type { Exercise } from "./types/exercise";
 
@@ -27,7 +28,7 @@ export default function App() {
   );
 
   function handleSelectExercise(exercise: Exercise) {
-    setSearchTerm(exercise.title);
+    setSearchTerm(getExerciseDisplayName(exercise));
   }
 
   return (

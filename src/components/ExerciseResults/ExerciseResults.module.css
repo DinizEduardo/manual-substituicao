@@ -1,19 +1,21 @@
 .container {
-  margin-bottom: 40px;
+  margin-bottom: 44px;
 }
 
 .title {
-  font-size: 20pt;
+  max-width: 900px;
+  font-size: clamp(24px, 4vw, 34px);
   color: #1e1e1a;
-  margin-bottom: 25px;
+  margin: 0 auto 24px;
   text-align: center;
   font-weight: 800;
-  letter-spacing: -0.5px;
+  letter-spacing: 0;
+  line-height: 1.15;
 }
 
 .empty {
-  color: #878780;
-  font-size: 14pt;
+  color: #62625b;
+  font-size: 12pt;
   font-weight: 400;
   text-align: center;
   line-height: 1.6;
@@ -23,20 +25,21 @@
 .emptyPanel {
   max-width: 760px;
   margin: 0 auto;
-  padding: 46px 30px;
+  padding: 34px 28px;
   background-color: #ffffff;
   border: 1px solid #e5e5e0;
-  border-radius: 24px;
+  border-radius: 12px;
   text-align: center;
-  box-shadow: 0 4px 20px rgb(0 0 0 / 2%);
+  box-shadow: 0 10px 32px rgb(30 30 26 / 5%);
 }
 
 .emptyTitle {
   margin: 0 0 12px;
   color: #1e1e1a;
-  font-size: 18pt;
+  font-size: 20pt;
   font-weight: 800;
-  letter-spacing: -0.3px;
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 
 .examples {
@@ -52,14 +55,23 @@
 }
 
 .grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  justify-content: space-between;
+  align-items: stretch;
 }
 
 @media (max-width: 900px) {
   .grid {
-    flex-direction: column;
-    gap: 30px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .emptyPanel {
+    padding: 30px 20px;
+  }
+
+  .emptyTitle {
+    font-size: 17pt;
   }
 }
