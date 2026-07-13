@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Anti-Lotação | Guia Inteligente de Movimentos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f3;
+            color: #1e1e1a;
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Premium */
+        header {
+            text-align: center;
+            padding: 50px 20px 30px 20px;
+            background-color: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            margin-bottom: 25px;
+            border: 1px solid #e5e5e0;
+        }
+
+        header h1 {
+            color: #1e1e1a;
+            font-size: 32pt;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        header p {
+            color: #6e6e66;
+            font-size: 13pt;
+            margin-top: 15px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Banner de Vendas do E-book (Conversão Direta) */
+        .sales-banner {
+            background: linear-gradient(135deg, #1e1e1a 0%, #2a2a24 100%);
+            color: #ffffff;
+            padding: 25px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #3a3a34;
+        }
+
+        .sales-content h3 {
+            font-size: 14pt;
+            font-weight: 700;
+            color: #ff5500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .sales-content p {
+            font-size: 11pt;
+            color: #d5d5d0;
+        }
+
+        .sales-btn {
+            background-color: #ff5500;
+            color: #ffffff;
+            padding: 14px 28px;
+            font-size: 11pt;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .sales-btn:hover {
+            background-color: #e04b00;
+            transform: scale(1.03);
+        }
+
+        /* Barra de Busca Estilo Web App */
+        .search-section {
+            background-color: #ffffff;
+            padding: 35px 30px;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            text-align: center;
+            margin-bottom: 40px;
+            border: 1px solid #e5e5e0;
+        }
+
+        .search-section h2 {
+            font-size: 14pt;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1e1e1a;
+            letter-spacing: -0.3px;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 28px;
+            font-size: 12pt;
+            background-color: #f5f5f3;
+            border: 2px solid #e5e5e0;
+            color: #1e1e1a;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #ff5500;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(255, 85, 0, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: #a1a19a;
+        }
+
+        /* Resultados Dinâmicos */
+        .results-container {
+            margin-bottom: 40px;
+        }
+
+        .exercise-title {
+            font-size: 20pt;
+            color: #1e1e1a;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        /* Grid de Cards */
+        .grid-levels {
+            display: flex;
+            gap: 24px;
+            justify-content: space-between;
+        }
+
+        .level-card {
+            flex: 1;
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+            border: 1px solid #e5e5e0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .level-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+
+        /* Cores Atribuídas */
+        .level-badge {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 6px 14px;
+            font-size: 8pt;
+            font-weight: 700;
+            color: #ffffff;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .regressao .level-badge { background-color: #4e8766; }
+        .base .level-badge { background-color: #d9913c; }
+        .progressao .level-badge { background-color: #c95542; }
+
+        .level-card h3 {
+            font-size: 14pt;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1e1e1a;
+            line-height: 1.2;
+        }
+
+        /* Containers de Mídia com Suporte a GIF/Imagem Real */
+        .media-container {
+            width: 100%;
+            height: 180px;
+            background-color: #ebdcb9;
+            border-radius: 12px;
+            margin: 15px 0 20px 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5e5e0;
+        }
+
+        .media-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .level-card p {
+            font-size: 10.5pt;
+            color: #55554e;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Lista de Passos Execução */
+        .level-card ul {
+            padding-left: 0;
+            list-style: none;
+            border-top: 1px solid #f0f0ed;
+            padding-top: 20px;
+        }
+
+        .level-card ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 12px;
+            font-size: 10pt;
+            color: #55554e;
+        }
+
+        .level-card ul li::before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            top: 0;
+            color: #1e1e1a;
+            font-size: 14pt;
+            line-height: 1;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 40px 20px;
+            border-top: 1px solid #e5e5e0;
+            text-align: center;
+            font-size: 10pt;
+            color: #878780;
+        }
+
+        footer p {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #1e1e1a;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #d9913c;
+        }
+
+        .disclaimer {
+            font-style: italic;
+            max-width: 850px;
+            margin: 25px auto 0 auto;
+            color: #a1a19a;
+            font-size: 9pt;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 900px) {
+            .grid-levels {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .sales-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            header h1 {
+                font-size: 26pt;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Manual Anti-Lotação</h1>
+            <p>Se a academia está lotada, se você treina em casa ou quer adaptar movimentos por complexidade e mecânica corporal: encontre variações imediatas.</p>
+        </header>
+
+        <!-- BANNER DE VENDAS ESTRATÉGICO -->
+        <div class="sales-banner">
+            <div class="sales-content">
+                <h3>Teste Sua Mobilidade</h3>
+                <p>Tenha o mapa de bolso completo de testes ortopédicos de mobilidade e aumente seus resultados.</p>
+            </div>
+            <!-- Substitua o '#' pelo seu link da Kiwify/Hotmart futuramente -->
+            <a href="#" class="sales-btn">Baixar Manual Completo PDF</a>
+        </div>
+
+        <section class="search-section">
+            <h2>Qual exercício você deseja modificar agora?</h2>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Ex: substituir agachamento, variação de leg press, alternativa para afundo...">
+            </div>
+        </section>
+
+        <main class="results-container" id="resultsContainer">
+            <!-- Renderização Dinâmica via JavaScript -->
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Manual Anti-Lotação. Análise mecânica independente.</p>
+            <div class="footer-links">
+                <a href="index.html">Início</a>
+                <a href="sobre.html">Sobre o Projeto</a>
+                <a href="politica-de-privacidade.html">Privacidade</a>
+                <a href="termos-de-uso.html">Termos de Uso</a>
+            </div>
+            <p class="disclaimer">Aviso Profissional: O material descritivo deste ecossistema digital é puramente educacional. Modificações na seleção ou execução de cargas devem ser supervisionadas por profissionais habilitados (CREF).</p>
+        </footer>
+    </div>
+
+    <script>
+        // Alinhando todas as extensões para .gif para conversar com suas ferramentas de IA
+        const bancoExercicios = [
+            		
+            {
+                id: "agachamento",
+                termosBusca: ["agachamento", "agachamento barra nas costas", "como substituir agachamento", "nao consigo fazer agachamento", "perna", "coxa", "quadriceps"],
+                titulo: "Variações e Ajustes de Movimento: Agachamento Livre com Barra",
+                regressao: {
+                    nome: "Agachamento Frontal",
+                    imagem: "agachamento_Frontal.gif",
+                    descricao: "Uma variação extremamente confortavel que utiliza a barra apoiada a frente do pescoço na altura das claviculas, por ser um exercício de potencial de carga baixo, a carga total deve ser reduzida.",
+                    passos: [
+                        "Posicione a barra na linha das claviculas, utilize a pegada X, ou os braços extendidos a frente",
+                        "Afaste os pés na largura dos ombros, apontando as pontas levemente para fora.",
+                        "Inicie o movimento jogando o quadril para trás, descendo controlado até encontrar sua amplitude maxima e depois suba fazendo força nos calcanhares."
+                    ]
+                },
+                base: {
+                    nome: "Agachamento Livre com Barra",
+                    imagem: "agachamento_base.gif",
+                    descricao: "O padrão clássico com barra livre nas costas. Exige controle de estabilização do core e boa mobilidade de tornozelo.",
+                    passos: [
+                        "Apoie a barra no trapézio superior e retire do suporte de maneira firme.",
+                        "Desça empurrando o quadril levemente para trás e flexionando os joelhos.",
+                        "Suba empurrando o chão com o meio dos pés."
+                    ]
+                },
+                progressao: {
+                    nome: "Agachamento com Pausa",
+                    imagem: "agachamento_pausa.gif",
+                    descricao: "Elimina a ajuda do reflexo de estiramento e da energia elástica na porção mais baixa do movimento, maximizando o recrutamento muscular sob tensão estática pura.",
+                    passos: [
+                        "Execute a descida completa até a máxima amplitude segura.",
+                        "Pouse e segure o corpo totalmente estático embaixo por 2 a 3 segundos completos.",
+                        "Inicie a subida de forma explosiva a partir do ponto zero de inércia."
+                    ]
+                }
+            },
+            {
+                id: "legpress",
+                termosBusca: ["leg press", "leg press 45", "como substituir leg press", "leg horizontal", "hack", "hack de agachamento", "coxa"],
+                titulo: "Variações e Ajustes de Movimento: Leg Press 45°",
+                regressao: {
+                    nome: "Leg Press Horizontal",
+                    imagem: "leg_horizontal.gif",
+                    descricao: "A trajetória linear plana reduz consideravelmente a carga compressiva na coluna e facilita o controle angular de joelhos para iniciantes.",
+                    passos: [
+                        "Sente-se posicionando a coluna totalmente apoiada no encosto.",
+                        "Destrave a plataforma e flexione os joelhos trazendo o peso de forma controlada.",
+                        "Empurre mantendo os calcanhares totalmente apoiados na base."
+                    ]
+                },
+                base: {
+                    nome: "Leg Press 45°",
+                    imagem: "leg_45_base.gif",
+                    descricao: "Excelente construtor de força para membros inferiores sob plano inclinado, isolando a coluna de cargas verticais diretas.",
+                    passos: [
+                        "Apoie os pés na largura correta na plataforma.",
+                        "Desça controlando o peso até que suas coxas cheguem próximas ao tronco sem deixar a pelve rodar.",
+                        "Empurre sem estender totalmente os joelhos no final (evite travar)."
+                    ]
+                },
+                progressao: {
+                    nome: "Agachamento Hack Machine",
+                    imagem: "hack_machine.gif",
+                    descricao: "Adiciona a exigência gravitacional verticalizada e exige sustentação mecânica total do peso sobre o eixo cinemático do corpo.",
+                    passos: [
+                        "Encaixe os ombros nos protetores e posicione os pés na plataforma.",
+                        "Destrave o aparelho e desça controladamente simulando a descida do agachamento livre.",
+                        "Faça a subida empurrando a plataforma com energia."
+                    ]
+                }
+            },
+            {
+                id: "afundo",
+                termosBusca: ["afundo", "como substituir afundo", "nao consigo fazer afundo", "afundo estatico", "afundo estático", "unilateral"],
+                titulo: "Variações e Ajustes de Movimento: Afundo com Halteres",
+                regressao: {
+                    nome: "Afundo Adaptado com Step",
+                    imagem: "afundo_adaptado.gif",
+                    descricao: "A utilização de um step posicionado logo abaixo do joelho traseiro limita a amplitude total, reduzindo o estresse mecânico articular e ajudando no equilíbrio.",
+                    passos: [
+                        "Posicione um pé à frente e outro atrás, colocando um step exatamente abaixo do joelho de trás.",
+                        "Desça o tronco de forma vertical até que o joelho traseiro toque suavemente o step.",
+                        "Suba concentrando a força na perna da frente, empurrando pelo calcanhar."
+                    ]
+                },
+                base: {
+                    nome: "Afundo com Halteres",
+                    imagem: "afundo_base.gif",
+                    descricao: "Movimento unilateral completo em passada estática, essencial para corrigir assimetrias de força e tamanho muscular.",
+                    passos: [
+                        "Mantenha os pés fixos na posição (um à frente, outro atrás).",
+                        "Desça o tronco verticalmente sem projetar excessivamente o joelho da frente além dos dedos.",
+                        "Suba concentrando a força na coxa e glúteo do membro posicionado à frente."
+                    ]
+                },
+                progressao: {
+                    nome: "Afundo com Déficit",
+                    imagem: "afundo_deficit.gif",
+                    descricao: "Ao elevar o pé da frente com uma anilha ou plataforma, aumentamos de forma significativa a amplitude mecânica e o alongamento de glúteos e quadríceps.",
+                    passos: [
+                        "Posicione o pé da frente em cima de uma anilha ou bloco firme e o pé de trás no chão.",
+                        "Execute o movimento de descida vertical, permitindo que o quadril desça além da linha padrão.",
+                        "Empurre o bloco com energia usando a perna da frente para retornar à base alta."
+                    ]
+                }
+            },
+            {
+                id: "agachamentounilateral",
+                termosBusca: ["agachamento unilateral", "agachamento bulgaro", "agachamento búlgaro", "bulgaro", "búlgaro", "pistol squat", "agachamento uma perna", "unilateral", "quadriceps", "gluteo", "glúteo"],
+                titulo: "Variações e Ajustes de Movimento: Agachamento Unilateral",
+                regressao: {
+                    nome: "Búlgaro no Step",
+                    imagem: "bulgaro_step.gif",
+                    descricao: "O pé traseiro elevado em um step baixo reduz a amplitude e foca na mecânica inicial.",
+                    passos: [
+                        "Posicione o pé traseiro sobre um step baixo e mantenha o pé da frente totalmente apoiado no chão.",
+                        "Desça de forma controlada dentro de uma amplitude confortável, mantendo o joelho da frente alinhado.",
+                        "Suba concentrando a força na perna da frente e utilizando apoio externo se necessário."
+                    ]
+                },
+                base: {
+                    nome: "Agachamento Búlgaro",
+                    imagem: "agachamento_bulgaro.gif",
+                    descricao: "Executado com o pé traseiro em banco padrão, focando em força unilateral e estabilidade.",
+                    passos: [
+                        "Apoie o pé traseiro em um banco e mantenha o pé da frente firme no chão.",
+                        "Desça o quadril de maneira controlada, preservando o alinhamento entre quadril, joelho e pé.",
+                        "Retorne à posição inicial empurrando o chão com a perna da frente."
+                    ]
+                },
+                progressao: {
+                    nome: "Pistol Squat",
+                    imagem: "pistol_squat.gif",
+                    descricao: "Agachamento em apoio unipodal sem suporte, exigindo máxima mobilidade de tornozelo e controle motor.",
+                    passos: [
+                        "Fique apoiado em uma perna e mantenha a outra estendida à frente.",
+                        "Desça o quadril controlando o equilíbrio e mantendo o pé de apoio totalmente no chão.",
+                        "Suba sem utilizar apoio externo ou encostar a perna livre no solo."
+                    ]
+                }
+            },
+            {
+                id: "passadas",
+                termosBusca: ["locomocao", "locomoção", "passada", "passadas", "recuo", "reverse lunge", "avanco", "avanço", "forward lunge", "walking lunge", "afundo andando"],
+                titulo: "Variações e Ajustes de Movimento: Locomoção e Passadas",
+                regressao: {
+                    nome: "Recuo (Reverse Lunge)",
+                    imagem: "recuo_reverse_lunge.gif",
+                    descricao: "Movimento para trás com maior estabilidade do centro de gravidade sobre o pé da frente.",
+                    passos: [
+                        "Parta da posição em pé e dê um passo controlado para trás.",
+                        "Desça o quadril mantendo a maior parte do controle sobre a perna da frente.",
+                        "Empurre o chão com o pé da frente para retornar à posição inicial."
+                    ]
+                },
+                base: {
+                    nome: "Avanço (Forward Lunge)",
+                    imagem: "avanco_forward_lunge.gif",
+                    descricao: "Passo à frente exigindo desaceleração e maior controle de estabilidade do joelho.",
+                    passos: [
+                        "Dê um passo à frente com distância suficiente para manter estabilidade.",
+                        "Desacelere o corpo e desça o quadril controlando o alinhamento do joelho.",
+                        "Empurre o chão com a perna da frente para retornar à posição inicial."
+                    ]
+                },
+                progressao: {
+                    nome: "Passada (Walking Lunge)",
+                    imagem: "passada_walking_lunge.gif",
+                    descricao: "Locomoção contínua que integra equilíbrio global e alta demanda metabólica.",
+                    passos: [
+                        "Execute um avanço e transfira o peso para a perna da frente.",
+                        "Suba avançando o corpo em vez de retornar à posição inicial.",
+                        "Alterne as pernas continuamente, mantendo ritmo, equilíbrio e alinhamento."
+                    ]
+                }
+            },
+            {
+                id: "elevacaopelvica",
+                termosBusca: ["elevacao pelvica", "elevação pélvica", "como substituir elevacao pelvica", "gluteo", "glúteo", "bumbum", "hip thrust"],
+                titulo: "Variações e Ajustes de Movimento: Elevação Pélvica com Barra",
+                regressao: {
+                    nome: "Ponte de Glúteo no Solo com Pés no Banco",
+                    imagem: "ponte_gluteo_banco.gif",
+                    descricao: "Ao posicionar os pés elevados em um banco estável direto no chão, reduz-se a frequência de desequilíbrio da coluna e foca-se na extensão pura de quadril.",
+                    passos: [
+                        "Deite de costas no solo e posicione os calcanhares firmes em cima de um banco.",
+                        "Mantenha os joelhos em um ângulo confortável e posicione um halter leve no quadril se necessário.",
+                        "Empurre os calcanhares contra o banco para elevar a pelve, espremendo os glúteos."
+                    ]
+                },
+                base: {
+                    nome: "Elevação Pélvica com Barra (no Banco)",
+                    imagem: "elevacao_pelvica_base.gif",
+                    descricao: "O padrão ouro para o desenvolvimento de glúteos. O apoio superior nas escápulas permite uma grande amplitude de movimento e máxima sobrecarga mecânica na extensão do quadril.",
+                    passos: [
+                        "Apoie a parte superior das costas (linha das escápulas) em um banco estável.",
+                        "Posicione a barra com proteção exatamente por cima da linha do seu quadril.",
+                        "Suba o quadril mantendo o queixo apontado para a frente (olhando para a parede) para proteger a coluna."
+                    ]
+                },
+                progressao: {
+                    nome: "Elevação Pélvica Unilateral com Barra",
+                    imagem: "elevacao_pelvica_unilateral.gif",
+                    descricao: "A remoção simétrica de uma das bases de apoio joga uma demanda absurda de controle rotacional e estabilização pélvica no membro ativo.",
+                    passos: [
+                        "Monte a mesma posição de base com as costas no banco e uma barra posicionada.",
+                        "Tire um dos pés completamente do chão, deixando apenas uma perna como base de força.",
+                        "Suba o quadril mantendo a pelve perfeitamente reta e horizontal."
+                    ]
+                }
+            },
+            {
+                id: "panturrilha",
+                termosBusca: ["panturrilha", "panturrilhas", "como substituir panturrilha", "batata da perna", "gastrocnemio", "soleo"],
+                titulo: "Variações e Ajustes de Movimento: Panturrilhas de Pé (Máquina/Barra)",
+                regressao: {
+                    nome: "Panturrilhas Sentado (Máquina)",
+                    imagem: "panturrilha_sentado.gif",
+                    descricao: "A posição sentada flexiona os joelhos, isolando prioritariamente o músculo sóleo e eliminando o equilíbrio necessário do corpo em pé.",
+                    passos: [
+                        "Sente-se no aparelho e ajuste o protetor de coxas firmemente acima dos joelhos.",
+                        "Coloque a ponta dos pés na plataforma e destrave o peso.",
+                        "Realize a flexão plantar completa (subir e descer) de forma cadenciada."
+                    ]
+                },
+                base: {
+                    nome: "Panturrilhas de Pé (Máquina ou Barra)",
+                    imagem: "panturrilha_pe.gif",
+                    descricao: "O movimento completo com joelhos estendidos foca na ativação máxima dos gastrocnêmios e exige sustentação de postura corporal.",
+                    passos: [
+                        "Apoie os ombros ou segure a barra e posicione a ponta dos pés no bloco.",
+                        "Desça os calcanhares para um alongamento completo.",
+                        "Suba empurrando o peso até o pico máximo de contração na ponta dos pés."
+                    ]
+                },
+                progressao: {
+                    nome: "Panturrilha Unilateral com Halter",
+                    imagem: "panturrilha_unilateral.gif",
+                    descricao: "Concentra 100% do peso corporal e da carga em um único membro, exigindo um controle proprioceptivo e equilíbrio absurdo.",
+                    passos: [
+                        "Fique em um pé só na borda de um degrau ou step.",
+                        "Segure um halter pesado na mão do mesmo lado da perna que está trabalhando.",
+                        "Execute o movimento completo de subida e descida com controle total."
+                    ]
+                }
+            },
+            {
+                id: "pranchabaixa",
+                termosBusca: ["prancha", "prancha baixa", "como substituir prancha", "abdominal", "core", "isometria"],
+                titulo: "Variações e Ajustes de Movimento: Prancha Baixa",
+                regressao: {
+                    nome: "Prancha Alta (Braços Estendidos)",
+                    imagem: "prancha_alta.gif",
+                    descricao: "Muda o ângulo de inclinação do corpo facilitando o trabalho de sustentação do core e dividindo a carga gravitacional com os braços.",
+                    passos: [
+                        "Apoie as mãos no chão diretamente abaixo da linha dos ombros.",
+                        "Mantenha o corpo alinhado da cabeça aos calcanhares como em uma posição de flexão.",
+                        "Mantenha o abdômen contraído sem deixar o quadril ceder."
+                    ]
+                },
+                base: {
+                    nome: "Prancha Baixa",
+                    imagem: "prancha_base.gif",
+                    descricao: "Padrão clássico de estabilização pragmática profunda sobre os antebraços.",
+                    passos: [
+                        "Apoie antebraços e pontas dos pés no solo.",
+                        "Encaixe o quadril para dentro e mantenha o abdômen rígido.",
+                        "Sustente a posição respirando de forma controlada."
+                    ]
+                },
+                progressao: {
+                    nome: "Prancha Baixa Curta",
+                    imagem: "prancha_baixa_curta.gif",
+                    descricao: "Ao caminhar com os cotovelos levemente para a frente (linha dos olhos ou testa), aumenta-se drasticamente o braço de alavanca mecânico e a exigência de contração do abdômen.",
+                    passos: [
+                        "Entre na posição estável de prancha baixa tradicional.",
+                        "Desloque os cotovelos de forma controlada para a frente, posicionando-os na linha da testa.",
+                        "Sustente a posição lutando ativamente contra a gravidade para manter a pelve alinhada."
+                    ]
+                }
+            },
+            {
+                id: "pranchadinamica",
+                termosBusca: ["prancha dinamica", "prancha com toque", "abdominal avançado", "estabilizacao", "core"],
+                titulo: "Variações e Ajustes Dinâmicos: Prancha Estabilizadora",
+                regressao: {
+                    nome: "Prancha Alta com Toque nos Ombros",
+                    imagem: "prancha_toque_ombro.gif",
+                    descricao: "Introduz momentos de apoio em 3 pontos. Exige que o core impeça a rotação do quadril em uma base de alavanca mais alta e acessível.",
+                    passos: [
+                        "Fique na posição de prancha alta com as mãos no chão.",
+                        "Tire uma das mãos com cuidado e toque o ombro oposto de forma controlada.",
+                        "Alterne os lados minimizando ao máximo qualquer balanço do quadril."
+                    ]
+                },
+                base: {
+                    nome: "Prancha Baixa com Pernadas Alternadas",
+                    imagem: "prancha_pernadas.gif",
+                    descricao: "Padrão de estabilização dinâmico em solo baixo. Retirar uma das bases inferiores desafia a cadeia oblíqua do abdômen.",
+                    passos: [
+                        "Monte a posição estável de prancha baixa nos antebraços.",
+                        "Eleve levemente uma das pernas estendidas para cima e retorne.",
+                        "Alterne as pernas mantendo a contração constante do abdômen."
+                    ]
+                },
+                progressao: {
+                    nome: "Prancha Baixa com Toque à Frente",
+                    imagem: "prancha_toque_frente.gif",
+                    descricao: "O ápice do desafio dinâmico. Retirar um apoio superior em base baixa estende a alavanca e gera uma perturbação massiva no core.",
+                    passos: [
+                        "Na posição estável de prancha baixa, estique um dos braços totalmente à frente no ar.",
+                        "Toque o solo à frente e retorne o cotovelo para o lugar de apoio.",
+                        "Alterne os braços mantendo a linha do tronco completamente estável paralela ao solo."
+                    ]
+                }
+            },
+            {
+                id: "pranchalateral",
+                termosBusca: ["prancha lateral", "obliquos", "abdominal lateral", "cintura", "core lateral"],
+                titulo: "Variações de Estabilização Lateral: Prancha Lateral",
+                regressao: {
+                    nome: "Prancha Lateral com Joelhos Apoiados",
+                    imagem: "prancha_lateral_joelhos.gif",
+                    descricao: "Diminui o braço de alavanca total ao apoiar os joelhos flexionados no solo, tornando a sustentação mais acessível para os oblíquos.",
+                    passos: [
+                        "Deite de lado apoiando o antebraço no solo e flexione os joelhos a 90°.",
+                        "Eleve o quadril mantendo o alinhamento reto do ombro até os joelhos.",
+                        "Sustente de forma isométrica a contração da parede lateral do tronco."
+                    ]
+                },
+                base: {
+                    nome: "Prancha Lateral Padrão",
+                    imagem: "prancha_lateral_base.gif",
+                    descricao: "Estabilização lateral clássica com o peso distribuído de forma simétrica entre o antebraço e os pés esticados.",
+                    passos: [
+                        "Apoie o antebraço no solo e estenda as pernas, colocando um pé por cima do outro.",
+                        "Eleve o quadril do chão até que o corpo forme uma linha diagonal perfeita.",
+                        "Mantenha a cabeça alinhada e o abdômen rígido."
+                    ]
+                },
+                progressao: {
+                    nome: "Prancha Lateral com Elevação de Perna (Star Plank)",
+                    imagem: "prancha_lateral_star.gif",
+                    descricao: "Introduz abdução dinâmica do membro superior. Exige uma força absurda de estabilização do core e do glúteo médio de apoio.",
+                    passos: [
+                        "Monte a prancha lateral padrão com as pernas estendidas.",
+                        "Eleve a perna de cima em direção ao teto, abrindo o corpo em formato de estrela.",
+                        "Sustente a posição com a perna elevada sem deixar o quadril ceder em direção ao solo."
+                    ]
+                }
+            },
+            {
+                id: "peito",
+                termosBusca: ["peito", "peitoral", "supino", "supino reto", "como substituir supino", "flexao", "flexão de braço"],
+                titulo: "Variações e Ajustes de Movimento: Peitoral / Supino",
+                regressao: {
+                    nome: "Supino Reto com Halteres",
+                    imagem: "supino_halteres.gif",
+                    descricao: "Os halteres oferecem uma trajetória articular mais livre e anatômica. É muito mais fácil de estabilizar e poupar os ombros do que a barra.",
+                    passos: [
+                        "Deite no banco segurando um halter em cada mão ao lado do peitoral.",
+                        "Empurre os halteres para cima de forma alinhada, aproximando-os no topo.",
+                        "Desça controladamente abrindo os cotovelos sem passar excessivamente da linha do banco."
+                    ]
+                },
+                base: {
+                    nome: "Supino Reto com Barra Livre",
+                    imagem: "supino_barra.gif",
+                    descricao: "O construtor de massa clássico para peitoral. Exige um plano de empurrar simétrico e controle de trajetória estável.",
+                    passos: [
+                        "Retire a barra do suporte mantendo os braços estendidos e escápulas aduzidas atrás.",
+                        "Desça a barra controlando o peso até tocar suavemente a linha dos mamilos.",
+                        "Empurre com força total mantendo os cotovelos alinhados abaixo da barra."
+                    ]
+                },
+                progressao: {
+                    nome: "Flexão de Braço com Carga / Mãos em Steps",
+                    imagem: "flexao_carga.gif",
+                    descricao: "Ao usar steps para elevar as mãos ou carga nas costas, adicionamos uma amplitude deficitária absurda, esmagando o peitoral sob peso livre.",
+                    passos: [
+                        "Posicione as mãos em cima de dois steps pequenos e monte a base de flexão.",
+                        "Adicione uma anilha nas costas ou use colete de carga.",
+                        "Desça profundamente passando o peito da linha das mãos e empurre de volta."
+                    ]
+                }
+            },
+            {
+                id: "ombro",
+                termosBusca: ["ombro", "ombros", "desenvolvimento", "desenvolvimento militar", "como substituir desenvolvimento", "deltoide"],
+                titulo: "Variações de Empurrar Vertical: Desenvolvimento",
+                regressao: {
+                    nome: "Desenvolvimento Sentado com Halteres",
+                    imagem: "desenvolvimento_halteres.gif",
+                    descricao: "O banco apoia totalmente a sua coluna lombar, eliminando balanços e permitindo focar toda a força puramente nos deltoides.",
+                    passos: [
+                        "Sente-se com as costas totalmente apoiadas e segure os halteres na altura das orelhas.",
+                        "Empurre os pesos verticalmente unindo-os acima da cabeça de forma controlada.",
+                        "Retorne devagar segurando a carga até a linha do queixo."
+                    ]
+                },
+                base: {
+                    nome: "Desenvolvimento Militar em Pé com Barra",
+                    imagem: "desenvolvimento_militar.gif",
+                    descricao: "Exercício bruto multiarticular. Exige ativação isométrica intensa de abdômen e glúteos para sustentar o peso vertical livre.",
+                    passos: [
+                        "Fique em pé, segure a barra à frente na linha dos ombros e trave o abdômen.",
+                        "Empurre a barra verticalmente para cima da cabeça limpando a linha do rosto.",
+                        "Estenda os braços no topo alinhando a barra com as orelhas e retorne."
+                    ]
+                },
+                progressao: {
+                    nome: "Desenvolvimento Unilateral em Pé com Halter",
+                    imagem: "desenvolvimento_unilateral.gif",
+                    descricao: "A força exercida em um único lado gera um momento de inclinação lateral severo, forçando o core e os estabilizadores do ombro ao limite.",
+                    passos: [
+                        "Fique em pé com um halter em apenas uma das mãos na altura do ombro.",
+                        "Empurre o peso verticalmente para o alto mantendo o tronco 100% reto e imóvel.",
+                        "Controle a descida e evite que o seu corpo incline para o lado oposto."
+                    ]
+                }
+            },
+            {
+                id: "triceps",
+                termosBusca: ["triceps", "tríceps", "testa", "triceps pulley", "paralelas", "braço"],
+                titulo: "Variações e Ajustes de Extensão: Tríceps",
+                regressao: {
+                    nome: "Tríceps Pulley na Polia Alta",
+                    imagem: "triceps_pulley.gif",
+                    descricao: "O uso do cabo guiado oferece uma linha de tensão contínua e isolamento mecânico total sem necessidade de estabilizar barras livres.",
+                    passos: [
+                        "Fique em frente à polia alta, segure a barra curta e cole os cotovelos ao lado do tronco.",
+                        "Estenda totalmente os braços empurrando a barra para baixo.",
+                        "Retorne flexionando os braços de forma lenta mantendo o cotovelo perfeitamente imóvel."
+                    ]
+                },
+                base: {
+                    nome: "Tríceps Testa com Barra W",
+                    imagem: "triceps_testa.gif",
+                    descricao: "Padrão de extensão livre de cotovelo deitado. Coloca uma excelente carga mecânica nas porções longa e lateral do tríceps.",
+                    passos: [
+                        "Deite no banco plano segurando a barra W com os braços estendidos para o teto.",
+                        "Flexione apenas os cotovelos descendo a barra direcionada até a linha da sua testa.",
+                        "Empurre a barra de volta estendendo os braços sem abrir os cotovelos para fora."
+                    ]
+                },
+                progressao: {
+                    nome: "Tríceps Paralelas nas Barras Fixas",
+                    imagem: "triceps_paralelas.gif",
+                    descricao: "Movimento em cadeia cinética fechada segurando o peso do próprio corpo. Demanda força muscular e controle articular absurdo.",
+                    passos: [
+                        "Suba nas barras paralelas mantendo os braços estendidos e o tronco reto.",
+                        "Flexione os cotovelos descendo o corpo com controle até os braços formarem 90°.",
+                        "Empurre as barras para cima estendendo totalmente os braços novamente."
+                    ]
+                }
+            },
+            {
+                id: "biceps",
+                termosBusca: ["biceps", "bíceps", "rosca", "rosca direta", "rosca inclinada", "braço"],
+                titulo: "Variações e Ajustes de Flexão: Bíceps",
+                regressao: {
+                    nome: "Rosca Sentado no Banco Inclinado",
+                    imagem: "rosca_inclinada.gif",
+                    descricao: "Ao deitar inclinado, remove-se qualquer possibilidade de roubo com impulsos do tronco e coloca-se o bíceps em alongamento máximo.",
+                    passos: [
+                        "Deite em um banco regulado a 45° segurando um halter em cada mão com os braços soltos para baixo.",
+                        "Flexione os cotovelos trazendo os halteres para cima sem mover o ombro do banco.",
+                        "Desça controlando os pesos até o braço ficar reto novamente."
+                    ]
+                },
+                base: {
+                    nome: "Rosca Direta com Barra Reta",
+                    imagem: "rosca_direta.gif",
+                    descricao: "O exercício construtor de massa mais tradicional para flexores de cotovelo, trabalhando bíceps braquial e braquial.",
+                    passos: [
+                        "Fique em pé segurando a barra reta com as palmas das mãos viradas para cima.",
+                        "Suba a barra em direção ao peito flexionando os braços e mantendo os cotovelos fixos ao lado.",
+                        "Desça sustentando o peso contra a gravidade de forma cadenciada."
+                    ]
+                },
+                progressao: {
+                    nome: "Rosca Inversa Unilateral na Polia",
+                    imagem: "rosca_inversa_polia.gif",
+                    descricao: "A pegada pronada (palmas para baixo) transfere a carga mecânica severa para o braquiorradial. O cabo exige estabilização rotacional constante.",
+                    passos: [
+                        "Fique em pé de frente para a polia baixa, segure o puxador único com pegada pronada (palma para baixo).",
+                        "Suba a manopla flexionando o cotovelo de forma estrita.",
+                        "Controle o retorno forçando a musculatura do antebraço a segurar a carga."
+                    ]
+                }
+            },
+            {
+                id: "abdominal",
+                termosBusca: ["abdominal", "crunch", "abdominal infra", "barriga", "core"],
+                titulo: "Variações e Ajustes de Flexão de Tronco: Abdomen",
+                regressao: {
+                    nome: "Abdominal Crunch Tradicional no Solo",
+                    imagem: "abdominal_crunch.gif",
+                    descricao: "Foca unicamente no encurtamento da porção superior do reto abdominal de forma isolada, estável e segura no solo.",
+                    passos: [
+                        "Deite de costas no solo com os joelhos flexionados e os pés adipados.",
+                        "Coloque as mãos levemente ao lado da cabeça e retire as escápulas do chão flexionando o abdômen.",
+                        "Retorne controladamente sem encostar totalmente a cabeça no chão."
+                    ]
+                },
+                base: {
+                    nome: "Abdominal Infra no Banco Inclinado",
+                    imagem: "abdominal_infra_banco.gif",
+                    descricao: "A inclinação joga a carga gravitacional para a porção inferior do abdômen, exigindo controle na elevação e descida de pernas.",
+                    passos: [
+                        "Deite-se de costas em um banco inclinado e segure no suporte superior atrás da cabeça.",
+                        "Eleve as pernas juntas flexionando o quadril e retire levemente a lombar do banco no topo.",
+                        "Desça as pernas de forma extremamente lenta controlando a descida com o abdômen."
+                    ]
+                },
+                progressao: {
+                    nome: "Abdominal Infra na Barra Fixa",
+                    imagem: "abdominal_infra_barra.gif",
+                    descricao: "O ápice do treino de abdômen dinâmico. Sustentar o próprio corpo suspenso elimina pontos de apoio e exige força neural pura.",
+                    passos: [
+                        "Pendure-se em uma barra fixa com os braços totalmente estendidos.",
+                        "Mantenha as pernas retas e eleve-as para a frente até que as pontas dos pés toquem a barra.",
+                        "Desça as pernas controlando o movimento para evitar balanços ou embalos corporais."
+
+                    ]
+                }
+            }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const inputBusca = document.querySelector(".search-input");
+            const containerResultados = document.getElementById("resultsContainer");
+
+            function exibirExercicio(exercicio) {
+                if (!exercicio) {
+                    containerResultados.innerHTML = `<div class="exercise-title" style="color: #878780; padding: 60px 0; font-size:14pt; font-weight:400;">Nenhum termo encontrado. Busque por termos simples (ex: agachamento, leg press, afundo, peito, ombro, triceps, biceps, prancha...).</div>`;
+                    return;
+                }
+
+                // Caminho relativo para sua pasta de mídias. Crie uma pasta chamada "assets" ou "img" no seu projeto.
+                // Se os GIFs estiverem na mesma pasta do index.html, deixe apenas vazio: ""
+                const caminhoImagens = "assets/"; 
+
+                containerResultados.innerHTML = `
+                    <div class="exercise-title">${exercicio.titulo}</div>
+                    <div class="grid-levels">
+                        <div class="level-card regressao">
+                            <span class="level-badge">Regressão</span>
+                            <h3>${exercicio.regressao.nome}</h3>
+                            <div class="media-container">
+                                <img src="${caminhoImagens}${exercicio.regressao.imagem}" alt="${exercicio.regressao.nome}" onerror="this.style.display='none'; this.parentNode.innerText='Demonstração Visual'; font-size: 10pt; color: #6e6e66;">
+                            </div>
+                            <p>${exercicio.regressao.descricao}</p>
+                            <ul>${exercicio.regressao.passos.map(p => `<li>${p}</li>`).join('')}</ul>
+                        </div>
+
+                        <div class="level-card base">
+                            <span class="level-badge">Linha de Base</span>
+                            <h3>${exercicio.base.nome}</h3>
+                            <div class="media-container">
+                                <img src="${caminhoImagens}${exercicio.base.imagem}" alt="${exercicio.base.nome}" onerror="this.style.display='none'; this.parentNode.innerText='Demonstração Visual'; font-size: 10pt; color: #6e6e66;">
+                            </div>
+                            <p>${exercicio.base.descricao}</p>
+                            <ul>${exercicio.base.passos.map(p => `<li>${p}</li>`).join('')}</ul>
+                        </div>
+
+                        <div class="level-card progressao">
+                            <span class="level-badge">Progressão</span>
+                            <h3>${exercicio.progressao.nome}</h3>
+                            <div class="media-container">
+                                <img src="${caminhoImagens}${exercicio.progressao.imagem}" alt="${exercicio.progressao.nome}" onerror="this.style.display='none'; this.parentNode.innerText='Demonstração Visual'; font-size: 10pt; color: #6e6e66;">
+                            </div>
+                            <p>${exercicio.progressao.descricao}</p>
+                            <ul>${exercicio.progressao.passos.map(p => `<li>${p}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            inputBusca.addEventListener("input", (e) => {
+                const termoDigitado = e.target.value.toLowerCase().trim();
+                if (termoDigitado === "") {
+                    exibirExercicio(bancoExercicios[0]);
+                    return;
+                }
+                const encontrado = bancoExercicios.find(ex => 
+                    ex.termosBusca.some(termo => termo.includes(termoDigitado))
+                );
+                exibirExercicio(encontrado);
+            });
+
+            exibirExercicio(bancoExercicios[0]);
+        });
+    </script>
+</body>
+</html>

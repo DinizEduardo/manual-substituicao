@@ -1,0 +1,33 @@
+.container {
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 20pt;
+  color: #1e1e1a;
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.empty {
+  color: #878780;
+  padding: 60px 0;
+  font-size: 14pt;
+  font-weight: 400;
+  text-align: center;
+}
+
+.grid {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
