@@ -14,10 +14,11 @@ import type { Exercise } from "./types/exercise";
 
 export default function App() {
   const [searchTerm, setSearchTerm] = useState("");
+  const hasSearchTerm = searchTerm.trim().length > 0;
 
   const selectedExercise = useMemo(
-    () => findExerciseBySearchTerm(exercises, searchTerm),
-    [searchTerm]
+    () => (hasSearchTerm ? findExerciseBySearchTerm(exercises, searchTerm) : undefined),
+    [hasSearchTerm, searchTerm]
   );
 
   const exerciseSuggestions = useMemo(
@@ -39,7 +40,7 @@ export default function App() {
         onChange={setSearchTerm}
         onSelect={handleSelectExercise}
       />
-      <ExerciseResults exercise={selectedExercise} />
+      <ExerciseResults exercise={selectedExercise} hasSearchTerm={hasSearchTerm} />
       <AppFooter />
     </div>
   );

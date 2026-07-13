@@ -3,14 +3,19 @@ import { describe, expect, it } from "vitest";
 import App from "./App";
 
 describe("App", () => {
-  it("exibe o primeiro exercicio quando a busca esta vazia", () => {
+  it("exibe orientacao inicial quando a busca esta vazia", () => {
     render(<App />);
 
     expect(
       screen.getByRole("heading", {
-        name: "Variações e Ajustes de Movimento: Agachamento Livre com Barra"
+        name: "Busque um exercício para adaptar"
       })
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", {
+        name: "Variações e Ajustes de Movimento: Agachamento Livre com Barra"
+      })
+    ).not.toBeInTheDocument();
   });
 
   it("exibe mensagem informativa quando nao ha resultado", () => {
@@ -62,6 +67,10 @@ describe("App", () => {
 
   it("exibe fallback quando uma imagem nao carrega", () => {
     render(<App />);
+
+    fireEvent.change(screen.getByLabelText("Buscar exercício"), {
+      target: { value: "agachamento" }
+    });
 
     fireEvent.error(screen.getByAltText("Agachamento Frontal"));
 
