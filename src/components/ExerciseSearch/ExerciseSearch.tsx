@@ -10,8 +10,6 @@ type ExerciseSearchProps = {
   onSelect: (exercise: Exercise) => void;
 };
 
-const exampleTerms = ["agachamento", "leg press", "afundo", "supino", "ombro"];
-
 function ExerciseStickIcon({ exerciseId }: { exerciseId: string }) {
   return (
     <svg
@@ -154,12 +152,6 @@ export function ExerciseSearch({
     setIsOpen(false);
   }
 
-  function handleExampleClick(term: string) {
-    onChange(term);
-    setActiveIndex(0);
-    setIsOpen(true);
-  }
-
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (!hasSuggestions) {
       return;
@@ -260,18 +252,6 @@ export function ExerciseSearch({
             ))}
           </ul>
         ) : null}
-      </div>
-      <div className={styles.examples} aria-label="Exemplos de busca">
-        {exampleTerms.map((term) => (
-          <button
-            className={styles.exampleButton}
-            key={term}
-            type="button"
-            onClick={() => handleExampleClick(term)}
-          >
-            {term}
-          </button>
-        ))}
       </div>
     </section>
   );

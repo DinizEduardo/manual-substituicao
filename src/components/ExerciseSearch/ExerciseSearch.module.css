@@ -143,38 +143,6 @@
   color: #ffffff;
 }
 
-.examples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  max-width: 760px;
-  margin: 14px auto 0;
-}
-
-.exampleButton {
-  padding: 8px 12px;
-  color: #4e4e47;
-  background-color: #f5f5f3;
-  border: 1px solid #e5e5e0;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 9.5pt;
-  font-weight: 650;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.exampleButton:hover,
-.exampleButton:focus-visible {
-  color: #ff5500;
-  background-color: #fff7f1;
-  border-color: rgb(255 85 0 / 35%);
-  outline: none;
-}
-
 @media (max-width: 640px) {
   .section {
     padding: 22px 16px;
@@ -199,9 +167,5 @@
   .suggestion {
     padding: 11px 14px;
     font-size: 10.5pt;
-  }
-
-  .exampleButton {
-    flex: 1 1 calc(50% - 8px);
   }
 }
